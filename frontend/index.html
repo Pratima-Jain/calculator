@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+ <head>
+    <meta charset="UTF-8">
+    <title>Advanced Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="app.css">
+</head>
+
+
+
+<body>
+    <div class="container">
+        <img src="/logo.png" class="logo" alt="Calculator Logo">
+        <h2 style="color: rgb(204, 184, 184);">Advanced Calculator</h2>
+        <input type="text" id="expression" placeholder="e.g. 2 + 2, Math.sqrt(25)" />
+
+        <div class="buttons">
+            <button onclick="calculate()">Calculate</button>
+            <button onclick="toggleHistory()">Show History</button>
+            <button onclick="clearHistory()">Clear History</button>
+        </div>
+
+        <p id="message"></p>
+        <ul id="history" style="display: none;"></ul>
+    </div>
+
+    <script>
+        let historyVisible = false;
+
+        document.getElementById("expression").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                calculate();
+            }
+        });
+
+        function safeEval(expr) {
+            try {
+                return Function('"use strict"; return (' + expr + ')')();
+            } catch {
+                return null;
+            }
+        }
+
+        function calculate() {
+            const input = document.getElementById("expression");
+            const expression = input.value.trim();
+
+            if (!expression) return;
+
+            const expressions = expression.split(',').map(e => e.trim());
+            const results = [];
+
+            expressions.forEach(expr => {
+                const result = safeEval(expr);
+                if (result !== null && !isNaN(result)) {
+                    results.push(`${expr} = ${result}`);
+                    saveToHistory(`${expr} = ${result}`);
+                } else {
+                    results.push(`Error in "${expr}"`);
+                }
+            });
+
+            // Show result temporarily and then clear input
+            input.value = results.join(', ');
+            input.style.color = results.some(r => r.includes("Error")) ? "red" : "green";
+
+            setTimeout(() => {
+                input.value = "";
+                input.style.color = "black";
+            }, 3000); // Clears input after 3 seconds
+        }
+
+        function saveToHistory(entry) {
+            const existing = JSON.parse(localStorage.getItem("calc_history")) || [];
+            existing.push(entry);
+            localStorage.setItem("calc_history", JSON.stringify(existing));
+        }
+
+        function toggleHistory() {
+            const historyList = document.getElementById("history");
+            const button = document.querySelector('button[onclick="toggleHistory()"]');
+            const history = JSON.parse(localStorage.getItem("calc_history")) || [];
+
+            if (!historyVisible) {
+                historyList.innerHTML = "";
+                history.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    li.style.color = "#e2e2e2";
+                    li.style.padding = "4px 8px";
+                    historyList.appendChild(li);
+                });
+                historyList.style.display = "block";
+                button.innerText = "Hide History";
+                historyVisible = true;
+            } else {
+                historyList.style.display = "none";
+                button.innerText = "Show History";
+                historyVisible = false;
+            }
+        }
+
+        function clearHistory() {
+            localStorage.removeItem("calc_history");
+            document.getElementById("history").innerHTML = "";
+            document.getElementById("history").style.display = "none";
+            document.querySelector('button[onclick="toggleHistory()"]').innerText = "Show History";
+            historyVisible = false;
+
+            const messageDiv = document.getElementById("message");
+            messageDiv.innerText = "History cleared!";
+            messageDiv.style.color = "lightgreen";
+
+            setTimeout(() => {
+                messageDiv.innerText = "";
+            }, 3000);
+
+            document.getElementById("expression").style.color = "black";
+        }
+    </script>
+</body>
+
+</html>

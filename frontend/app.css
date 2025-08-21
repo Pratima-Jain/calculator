@@ -1,0 +1,198 @@
+/* Base styling - Dark Theme */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  height: 100vh;
+  margin: 0;
+  box-sizing: border-box;
+  color: #e4e6eb;
+}
+
+/* Container */
+.container {
+  background: rgba(31, 24, 24, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 35px 30px 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+  animation: slideUp 0.6s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Header */
+h2 {
+  margin-bottom: 25px;
+  font-size: 1.9rem;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.4);
+}
+
+/* Logo */
+.logo {
+  width: 80px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.6));
+}
+
+/* Input field */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.05rem;
+  border: 1.5px solid rgba(210, 221, 210, 0.123);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.3s, background-color 0.3s;
+  color: #00eaff;  /* Typed text cyan */
+  background-color: rgba(40, 40, 40, 0.8);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(199, 209, 210, 0.5); /* Placeholder cyan */
+}
+
+input[type="text"]:focus {
+  border-color: #00d4ff;
+  outline: none;
+  background-color: rgba(220, 211, 211, 0.9);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+  color: #17686f;
+  animation: pulseGlow 1.5s infinite; /* 👈 Pulse effect typing ke waqt */
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+  }
+}
+
+/* Buttons container */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00d4ff, #0072ff);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 212, 255, 0.3);
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #00aaff, #0057e7);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 212, 255, 0.45);
+}
+
+/* Message styling */
+#message {
+  font-size: 0.95rem;
+  margin-top: 8px;
+  min-height: 24px;
+  color: #00d4ff;
+  font-weight: 500;
+  text-shadow: 0 0 4px rgba(0, 212, 255, 0.5);
+}
+
+/* History */
+#history {
+  list-style-type: none;
+  padding-left: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  text-align: left;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+#history li {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  background-color: rgba(40, 40, 40, 0.7);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transition: transform 0.2s;
+}
+
+#history li:hover {
+  transform: translateX(5px);
+  background-color: rgba(60, 60, 60, 0.9);
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styling */
+#history::-webkit-scrollbar {
+  width: 6px;
+}
+
+#history::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d4ff, #0072ff);
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+  .container {
+    padding: 25px 20px;
+    max-width: 95%;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+
+  input[type="text"] {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  #message {
+    font-size: 0.9rem;
+  }
+}
